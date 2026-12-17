@@ -1,0 +1,101 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f4f5f7;
+  color: #202d40;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.cabecera { background: white; border-bottom: 1px solid #dce1e6; }
+.barra, main { width: min(1040px, 92%); margin: auto; }
+.barra, h1, h3, .moneda, .registrar { display: flex; align-items: center; }
+.barra { justify-content: space-between; min-height: 72px; }
+h1 { gap: 12px; margin: 0; font-size: 22px; letter-spacing: -0.6px; }
+.libreta {
+  display: inline-block;
+  width: 30px;
+  height: 34px;
+  border: 2px solid currentColor;
+  border-left-width: 7px;
+  border-radius: 4px;
+  padding: 6px 4px;
+}
+.libreta::before, .libreta::after {
+  content: "";
+  display: block;
+  border-top: 2px solid currentColor;
+  margin: 2px 0 4px;
+}
+.moneda { gap: 8px; font-size: 13px; color: #526075; }
+.moneda b { background: #edf0f4; border-radius: 4px; padding: 4px 7px; font-size: 11px; }
+
+main { display: grid; gap: 24px; padding: 36px 0; }
+h2 { margin: 0 0 20px; font-size: 21px; letter-spacing: -0.5px; }
+#titulo-resumen { font-size: 30px; }
+.totales { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.total, .panel { background: white; border: 1px solid #dce1e6; border-radius: 12px; padding: 24px; }
+.total { border-top: 3px solid currentColor; }
+.ingreso { color: #157452; }
+.gasto, .error { color: #b64446; }
+.saldo { color: #354b6c; }
+h3 { gap: 10px; margin: 0 0 16px; font-size: 15px; font-weight: 600; }
+.simbolo { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 20px; }
+.ingreso .simbolo { background: #e6f3ed; }
+.gasto .simbolo { background: #fceceb; }
+.saldo .simbolo { background: #eaf0f7; }
+.total strong { font-size: 32px; letter-spacing: -1px; overflow-wrap: anywhere; }
+
+form { display: grid; grid-template-columns: 2fr 1.1fr 1fr auto; align-items: end; gap: 14px; }
+label { display: grid; gap: 7px; font-size: 14px; font-weight: 600; }
+input, select, button { font: inherit; }
+input, select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  border: 1px solid #bfc8d2;
+  background: white;
+  color: #202d40;
+  border-radius: 6px;
+  padding: 0 11px;
+  font-weight: 400;
+}
+button { cursor: pointer; }
+.registrar { justify-content: center; gap: 6px; height: 42px; padding: 0 18px; border: 0; border-radius: 6px; background: #243850; color: white; font-weight: 600; }
+.registrar span { font-size: 19px; }
+:focus-visible { outline: 3px solid #4376aa; outline-offset: 2px; }
+.error { grid-column: 1 / -1; margin: 0; }
+
+.historial h2 { border-bottom: 1px solid #e2e6eb; padding-bottom: 18px; margin: 0; }
+.vacio { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 8px 14px; }
+.vacio .libreta { color: #79889a; margin-bottom: 12px; }
+.detalle span { color: #586679; font-size: 14px; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: flex; gap: 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid #e2e6eb; overflow-wrap: anywhere; }
+li:last-child { border-bottom: 0; padding-bottom: 0; }
+.detalle { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.monto { border: 0; padding: 3px 0; background: transparent; color: inherit; font-weight: 600; overflow-wrap: anywhere; }
+.monto:hover { text-decoration: underline; }
+.importe { max-width: 45%; }
+.importe input { width: 140px; max-width: 100%; }
+.eliminar { border: 1px solid #d4dae2; color: #62454a; background: white; border-radius: 5px; padding: 6px 10px; font-size: 13px; }
+
+/* En pantallas pequeñas, las tarjetas y los campos se apilan. */
+@media (max-width: 760px) {
+  form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .barra { min-height: 60px; }
+  .moneda { font-size: 0; gap: 0; }
+  main { gap: 16px; padding: 22px 0; }
+  #titulo-resumen { font-size: 25px; }
+  .totales, form { grid-template-columns: 1fr; }
+  .totales { gap: 8px; }
+  .total { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-top-width: 1px; border-left: 3px solid currentColor; }
+  .total h3 { margin: 0; }
+  .total strong { font-size: 23px; }
+  .panel { padding: 18px; }
+  li { flex-wrap: wrap; gap: 8px; }
+  .detalle { flex-basis: 100%; }
+  .eliminar { margin-left: auto; }
+}

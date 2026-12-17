@@ -1,0 +1,74 @@
+.portada {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: #f8f6ef;
+  color: #173c31;
+}
+
+.portada-barra, .portada-centro, .portada-pie {
+  width: min(1120px, 88%);
+  margin-inline: auto;
+}
+
+.portada-barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 23px 0;
+  border-bottom: 1px solid #cdcfc3;
+}
+
+.marca, .divisa, .entrar { display: inline-flex; align-items: center; }
+.marca { gap: 12px; font: bold 24px Georgia, serif; letter-spacing: -1px; }
+.marca .libreta { width: 25px; height: 30px; }
+.divisa { gap: 9px; font-size: 13px; }
+.divisa b { font-size: 11px; letter-spacing: 1px; border: 1px solid #b8c3b4; border-radius: 4px; padding: 4px 7px; }
+
+.portada-centro {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 6vw, 86px);
+  padding: clamp(36px, 5vw, 72px) 0;
+}
+
+.presentacion h1 {
+  display: block;
+  margin: 0;
+  font: normal clamp(66px, 7.9vw, 114px)/0.98 Georgia, serif;
+  letter-spacing: -0.065em;
+}
+.presentacion h1 em { color: #51745e; }
+.presentacion p { max-width: 32ch; margin: 24px 0 28px; font-size: 18px; line-height: 1.55; color: #46584d; }
+.entrar {
+  justify-content: space-between;
+  gap: 28px;
+  padding: 14px 21px;
+  background: #1e493b;
+  color: white;
+  border-radius: 5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.entrar:hover { background: #173a2e; }
+.entrar span { font-size: 20px; }
+.portada-imagen { margin: 0 8px 8px 0; border-radius: 48% 48% 3px 3px; box-shadow: 8px 8px 0 #c2c9af; overflow: hidden; }
+.portada-imagen img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.portada-pie { padding: 20px 0; border-top: 1px solid #cdcfc3; color: #526255; font-size: 13px; }
+.portada-pie strong { margin-left: 4px; color: #254637; }
+.volver-inicio { color: #305c4b; font-size: 14px; font-weight: 600; text-decoration: none; }
+.volver-inicio:hover { text-decoration: underline; }
+.enlaces-registro { display: flex; align-items: center; gap: 16px; }
+
+@media (max-width: 700px) {
+  .portada-barra { padding: 16px 0; }
+  .divisa { font-size: 0; gap: 0; }
+  .portada-centro { grid-template-columns: 1fr; gap: 30px; padding: 34px 0; }
+  .presentacion h1 { font-size: clamp(58px, 12vw, 80px); }
+  .presentacion p { margin: 16px 0 20px; font-size: 16px; }
+  .portada-imagen { border-radius: 90px 3px 3px 3px; }
+  .portada-imagen img { aspect-ratio: 1.65; }
+}
